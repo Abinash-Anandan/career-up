@@ -55,7 +55,7 @@
     </div>
     
     <div class="chat-body" id="chatContainer">
-        <div class="chat-msg">Hello! I'm **Abi agent**, your dedicated Career Up assistant. How can I accelerate your professional journey today? 🚀<br><small><i>(I speak multiple languages! / मैं हिंदी भी बोलता हूँ / நான் தமிழ் பேசுவேன்)</i></small></div>
+        <div class="chat-msg">Hello! I'm <strong>Abi agent</strong>, your dedicated Career Up assistant. How can I accelerate your professional journey today? 🚀<br><small><i>(I speak multiple languages! / मैं हिंदी भी बोलता हूँ / நான் தமிழ் பேசுவேன்)</i></small></div>
         
         <div class="quick-chips mt-2 mb-3">
              <div class="quick-chip" data-answer="fee">Course Fee Hub</div>
@@ -310,12 +310,14 @@
                 chatHistory.push({ role: 'assistant', content: data.message });
                 appendMessage(data.message);
             } else {
+                chatHistory.pop();
                 appendMessage("Sorry, I encountered an error: " + data.message);
                 console.error("AI Error:", data.message);
             }
         })
         .catch(error => {
             typingIndicator.style.display = 'none';
+            chatHistory.pop();
             appendMessage("Sorry, there was a connection error. Please try again.");
             console.error('Error:', error);
         });

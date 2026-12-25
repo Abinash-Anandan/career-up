@@ -54,6 +54,7 @@ def submit_enrollment(request):
     return JsonResponse({'status': 'error', 'message': 'Invalid request.'})
 
 import json
+import os
 from openai import OpenAI
 from django.views.decorators.csrf import csrf_exempt
 
@@ -66,9 +67,16 @@ def ai_chat(request):
             if not user_message:
                 return JsonResponse({'status': 'error', 'message': 'No message provided.'})
 
+            api_key = os.environ.get("NVIDIA_API_KEY")
+            if not api_key:
+                return JsonResponse({
+                    'status': 'error',
+                    'message': 'NVIDIA_API_KEY environment variable is not configured.'
+                })
+
             client = OpenAI(
               base_url = "https://integrate.api.nvidia.com/v1",
-              api_key = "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"
+              api_key = api_key
             )
 
             # Build dynamic course list
@@ -123,19 +131,20 @@ Never make up information. If a question is outside this scope, let them know yo
                 for msg in history:
                     role = msg.get("role")
                     content = msg.get("content")
-                    if role and content:
+                    if role in ("user", "assistant") and content:
                         messages.append({"role": role, "content": content})
             else:
                 messages.append({"role": "user", "content": user_message})
 
             completion = client.chat.completions.create(
-              model="meta/llama-3.2-11b-vision-instruct",
+              model="nvidia/nemotron-3.5-super-vl-120b-a12b",
               messages=messages,
-              temperature=1,
+              temperature=0.7,
               top_p=0.95,
-              max_tokens=8192,
+              max_tokens=1024,
+              extra_body={"chat_template_kwargs": {"enable_thinking": False}},
               stream=False,
-              timeout=60.0 # Increased timeout to prevent hanging/retries with large models
+              timeout=25.0
             )
 
             response_content = completion.choices[0].message.content or ""
