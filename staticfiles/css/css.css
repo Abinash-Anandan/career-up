@@ -403,7 +403,8 @@ section {
     position: fixed;
     bottom: 100px;
     right: 30px;
-    width: 280px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(30px);
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -465,12 +466,35 @@ section {
     padding: 0.85rem 1.15rem;
     border-radius: 18px;
     border-bottom-left-radius: 4px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     font-size: 0.9rem;
-    line-height: 1.6;
+    line-height: 1.55;
     box-shadow: 0 5px 20px rgba(0,0,0,0.03);
     color: var(--text-primary);
-    max-width: 85%;
+    max-width: 90%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.chat-code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+    white-space: pre;
+    text-align: left;
+}
+
+.chat-inline-code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
 }
 
 /* --- Elite Typing Indicator --- */
